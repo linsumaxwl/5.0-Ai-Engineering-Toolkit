@@ -1,6 +1,6 @@
 # 5.0 — AI Engineering Toolkit
 
-[![tests](https://github.com/evelyyyyynnnnn/5.0-Ai-Engineering-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/evelyyyyynnnnn/5.0-Ai-Engineering-Toolkit/actions/workflows/tests.yml)
+[![tests](https://github.com/linsumaxwl/5.0-Ai-Engineering-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/linsumaxwl/5.0-Ai-Engineering-Toolkit/actions/workflows/tests.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24094775.svg)](https://doi.org/10.5281/zenodo.24094775)
 
 Shared, installable engineering infrastructure behind the portfolio: evaluating
@@ -24,9 +24,16 @@ stability (`3.0`) and decision auditing (`4.0`).
 | [`1-data-provenance-library/`](1-data-provenance-library/) | Data Provenance / Lineage Library (`spanlineage`) | SEC EDGAR XBRL company-concept API | 2026-09-06 | 33 |
 | [`2-llm-eval-calibration-harness/`](2-llm-eval-calibration-harness/) | LLM Evaluation & Calibration Harness for Finance | SEC EDGAR XBRL company-concept API | 2026-09-12 | 49 |
 | [`3-quant-productivity-toolkit/`](3-quant-productivity-toolkit/) | Quant Researcher Productivity Toolkit (`qkit-research`) | Fama-French daily research factors | 2026-09-07 | 42 |
-| [`4-risk-portfolio-saas/`](4-risk-portfolio-saas/) | Risk-Portfolio Prototype | Fama-French 10 industry daily returns | 2026-09-07 | 38 |
+| [`4-risk-portfolio-saas/`](https://github.com/linsumaxwl/holding-for-niw/tree/main/5.0-Ai-Engineering-Toolkit/4-risk-portfolio-saas/) ᵐ | Risk-Portfolio Prototype | Fama-French 10 industry daily returns | 2026-09-07 | 38 |
 | [`5-data-fetch-harness/`](5-data-fetch-harness/) | Data Fetch Harness | Tooling; no measured result of its own | — | 10 |
 | [`6-numcheck-finetune/`](6-numcheck-finetune/) | Number checking with a LoRA fine-tuned open model | FRED monthly series (BLS, Federal Reserve Board, Census) | 2026-12-13 | 7 |
+
+ᵐ `4-risk-portfolio-saas/` was moved to
+[linsumaxwl/holding-for-niw](https://github.com/linsumaxwl/holding-for-niw) on
+2026-12-20 and is no longer in this repository. Its contents are unchanged; the
+row above records a run made while it was here. In that repository the first
+directory level is this repository's name, so it sits under
+`5.0-Ai-Engineering-Toolkit/`.
 
 ## Headline result
 
