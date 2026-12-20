@@ -6,42 +6,61 @@
 
 ## Status
 
-This is working code with a runnable demo and 20 tests. It is **not** a
-finished result.
+Working code, **33 passing tests**, a published package, and one measured run on
+real filed values.
 
-Release artifacts (sdist + wheel) are built and pass twine check, but the package is NOT published to PyPI, so it has no downloads and no users. The pipeline below runs on two authored filing extracts; the library is real, the filings are not.
+`spanlineage` 0.1.0 is on [PyPI](https://pypi.org/project/spanlineage/)
+(18 Nov 2026). No download count or user is claimed.
 
-Last run: `2026-08-31T21:08:19+00:00`
+The reportable run builds derived figures (gross profit, gross margin, R&D
+intensity) from values companies filed with the SEC, read through the **EDGAR XBRL
+company-concept API**.
+
+**The finding.** For AAPL and MSFT every cited span verified, and editing the
+source document was detected.
+
+**Limits.** Three companies were attempted and two completed. KO failed because no
+usable revenue concept was found, and that failure is recorded rather than filled in.
+
+Two authored filing extracts remain as the default demo, for tests.
+
+Last reportable run: `2026-09-06T23:58:59+00:00`
 
 ## Quick start
 
 ```bash
 pip install -r requirements.txt
-python -m pytest tests/ -q     # 20 tests
-python -m src.demo             # runs everything, rewrites results/ and website/
+python -m pytest tests/ -q     # 33 tests
+DATAKIT_UA="Your Name you@example.com" python -m data.fetch   # SEC EDGAR asks for a contact
+python -m src.demo --real      # the measured run -> results/latest-real.json
+python -m src.demo             # demo on synthetic or authored data -> results/latest.json
 ```
 
 ## Layout
 
 ```
-LICENSE
-MANIFEST.in
-PACKAGE_README.md
-README.md
 data/
   |-- README.md
+  |-- __init__.py
+  |-- datakit.py
+  |-- edgar_api.py
+  |-- fetch.py
+  |-- load.py
   |-- manifests/
   |-- sample/
-dist/
-  |-- spanlineage-0.1.0-py3-none-any.whl
-  |-- spanlineage-0.1.0.tar.gz
 docs/
   |-- DATA.md
   |-- METHOD.md
+LICENSE
+MANIFEST.in
+PACKAGE_README.md
 pyproject.toml
+README.md
+RELEASE.md
 requirements.txt
 results/
   |-- README.md
+  |-- latest-real.json
   |-- latest.json
 spanlineage/
   |-- __init__.py
@@ -49,26 +68,26 @@ spanlineage/
   |-- core.py
   |-- graph.py
   |-- verify.py
-spanlineage.egg-info/
-  |-- PKG-INFO
-  |-- SOURCES.txt
-  |-- dependency_links.txt
-  |-- entry_points.txt
-  |-- requires.txt
-  |-- top_level.txt
 src/
-  |-- .gitkeep
   |-- __init__.py
   |-- demo.py
   |-- site.py
   |-- sitekit.py
 tests/
+  |-- test_data_layer.py
+  |-- test_lineage.py
+website/
+  |-- README.md
+  |-- index.html
+  |-- results.json
+  |-- vercel.json
 ```
 
-- `src/` &mdash; the implementation.
+- `spanlineage/` &mdash; the package. `src/` &mdash; the demo and site builder.
 - `tests/` &mdash; pytest suite. These guard behaviour, not just imports.
-- `results/latest.json` &mdash; the output of the last demo run. Every figure quoted
-  anywhere in this project traces back to this file.
+- `results/latest-real.json` &mdash; the measured run on real data. Every figure quoted
+  on this page traces back to this file.
+- `results/latest.json` &mdash; the demo run on synthetic or authored data, for tests.
 - `website/` &mdash; a self-contained static site, deployable to Vercel by copying the
   folder into its own repository. See `website/README.md`.
 
@@ -82,14 +101,15 @@ git init && git add -A && git commit -m "site"
 vercel deploy --prod
 ```
 
-The page is regenerated from `results.json` on every `python -m src.demo`, so the
+The page is regenerated from `results.json` by every `src.demo` run (the committed page
+uses the `--real` run), so the
 figures on the site and the figures the code produces cannot drift apart. Do not edit
 numbers on the page by hand.
 
 ## Honesty note
 
-Everything in this project runs on clearly-labelled synthetic or authored data.
-Swap in the real source and the same pipeline reports real numbers &mdash; that is
-what the structure is for. Until that happens, nothing here should be cited as a
-measured result, and the site's closing section states explicitly what the project
-does not establish.
+Every figure quoted on this page comes from `results/latest-real.json`, a dated run
+on real public data, and is explained in [`results/README.md`](results/README.md).
+`results/latest.json` holds the demo run on synthetic or authored data; it is for
+tests and is not a measured result. What the project does not establish is listed
+under **Limits** above.
