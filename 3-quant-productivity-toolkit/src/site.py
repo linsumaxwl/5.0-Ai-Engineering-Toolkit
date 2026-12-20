@@ -13,9 +13,9 @@ META = {
                "lookahead, survivorship, label leakage, and how many strategies you "
                "tried before this one.",
     "tags": [("pip-installable", ""), ("CLI", ""), ("4 checks", ""),
-             ("not yet published", "warn")],
-    "banner": "Release artifacts (sdist + wheel) are built and pass twine check, but "
-              "the package is NOT published to PyPI — no downloads, no users. Every "
+             ("on PyPI", "")],
+    "banner": "Version 0.1.0 is on PyPI (18 Nov 2026); no download count or user is "
+              "claimed. Every "
               "demonstration below runs on synthetic series where the "
               "contamination was put there deliberately, which is the only way to show "
               "a detector finds it.",
@@ -197,7 +197,8 @@ qkit sharpe backtest.csv --column returns --trials 200</pre>
   <h2>What this does not establish</h2>
   <div class="stack">
     <ul class="tight">
-      <li><strong>Not published.</strong> No PyPI release, no downloads, no users.</li>
+      <li><strong>No adoption claimed.</strong> The package is on PyPI (18 Nov 2026), but no
+      download count or user is claimed.</li>
       <li>Every demonstration uses synthetic series with contamination inserted
       deliberately. That shows the detectors find what was planted, not that they
       find what a real research process produces.</li>
@@ -222,7 +223,7 @@ qkit sharpe backtest.csv --column returns --trials 200</pre>
 REAL_META = dict(META)
 REAL_META.update({
     "tags": [("real Ken French", "real"), ("26,296 days", ""),
-             ("planted leaks", ""), ("not published", "warn")],
+             ("planted leaks", ""), ("on PyPI", "")],
     "banner": "Run against Fama-French daily research factors and a price index "
               "cumulated from the Ken French daily market total return, retrieved with "
               "URLs, hashes and retrieval times recorded in data/MANIFEST.json. Leaks "
@@ -301,7 +302,7 @@ def build_site_real(results: dict) -> pathlib.Path:
       generated {sk.esc(results['generated_at'])} &middot;
       {pkg['name']} {pkg['version']} &middot;
       {la['n_observations']:,} observations &middot;
-      published: {str(pkg.get('published', False)).lower()}
+      on PyPI since 18 Nov 2026
     </p>
   </div>
 </section>

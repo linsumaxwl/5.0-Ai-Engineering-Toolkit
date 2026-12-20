@@ -99,7 +99,7 @@ def run() -> dict:
         "is_synthetic": True,
         "data_source": "synthetic return series with known contamination",
         "package": {"name": "qkit-research", "version": qkit.__version__,
-                    "exports": len(qkit.__all__), "published": False},
+                    "exports": len(qkit.__all__), "published": True},
         "lookahead": lookahead_demo(),
         "survivorship": survivorship_demo(),
         "validation": validation_demo(),
@@ -292,7 +292,7 @@ def run_real() -> dict:
                        + "; see data/MANIFEST.json for URLs, hashes and "
                        "retrieval times",
         "package": {"name": "qkit-research", "version": qkit.__version__,
-                    "exports": len(qkit.__all__), "published": False},
+                    "exports": len(qkit.__all__), "published": True},
         "factors": fprov,
         "prices": pprov,
         "lookahead": look,

@@ -13,10 +13,9 @@ META = {
                "the characters it came from, across every transformation and every "
                "document.",
     "tags": [("pip-installable", ""), ("no dependencies", ""), ("CLI", ""),
-             ("not yet published", "warn")],
-    "banner": "Release artifacts (sdist + wheel) are built and pass twine check, but "
-              "the package is NOT published to PyPI, so it has no downloads and no "
-              "users. The pipeline below runs on two authored filing extracts; the "
+             ("on PyPI", "")],
+    "banner": "Version 0.1.0 is on PyPI (18 Nov 2026); no download count or user is "
+              "claimed. The pipeline below runs on two authored filing extracts; the "
               "library is real, the filings are not.",
 }
 
@@ -147,8 +146,8 @@ def build_site(results: dict) -> pathlib.Path:
   <h2>What this does not establish</h2>
   <div class="stack">
     <ul class="tight">
-      <li><strong>Not published.</strong> No PyPI release, no downloads, no users.
-      Nothing here should be described as adopted.</li>
+      <li><strong>No adoption claimed.</strong> The package is on PyPI (18 Nov 2026), but
+      no download count or user is claimed. Nothing here should be described as adopted.</li>
       <li>Span propagation covers arithmetic and lifted single-argument functions.
       Aggregations over collections, joins and group-bys are not implemented, and
       those are where real pipelines spend their time.</li>
@@ -173,13 +172,12 @@ def build_site(results: dict) -> pathlib.Path:
 REAL_META = dict(META)
 REAL_META.update({
     "tags": [("real SEC EDGAR XBRL", "real"), ("values as filed", ""),
-             ("span-level lineage", ""), ("not published", "warn")],
+             ("span-level lineage", ""), ("on PyPI", "")],
     "banner": "Run against the SEC EDGAR XBRL company-concept API: every value is a "
               "figure as filed, carrying the accession number of the filing that "
               "reported it, with hashes recorded in data/MANIFEST.json.",
-    "datanote": "Built from results/latest-real.json. The package is installable from "
-                "this repository and is not published, so it has no downloads and no "
-                "users.",
+    "datanote": "Built from results/latest-real.json. Version 0.1.0 of the package is on "
+                "PyPI (18 Nov 2026); no download count or user is claimed.",
 })
 
 
@@ -227,7 +225,7 @@ def build_site_real(results: dict) -> pathlib.Path:
     <p class="mono" style="color:var(--muted);font-size:12.5px">
       generated {sk.esc(results['generated_at'])} &middot;
       {pkg['name']} {pkg['version']} &middot;
-      published: {str(pkg.get('published', False)).lower()}
+      on PyPI since 18 Nov 2026
     </p>
   </div>
 </section>

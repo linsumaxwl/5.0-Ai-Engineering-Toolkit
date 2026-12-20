@@ -1,8 +1,7 @@
 # Releasing `spanlineage`
 
-The distribution artifacts are built and validated in this repository, but the
-package has **not** been uploaded to PyPI. Uploading requires a PyPI account and
-API token belonging to the maintainer, so it is a manual step.
+Version 0.1.0 was published to PyPI on 18 November 2026:
+<https://pypi.org/project/spanlineage/0.1.0/>. The steps below are for later releases.
 
 ## Build
 
@@ -41,12 +40,6 @@ python -m twine upload dist/*
 ```
 
 Authenticate with an API token (username `__token__`). Do not commit the token.
-
-## Name availability
-
-`spanlineage` was available on PyPI when these artifacts were built. Names are claimed
-on a first-come basis, so re-check before uploading; if it has been taken, change
-`name` in `pyproject.toml` and rebuild.
 
 ## After publishing
 

@@ -91,7 +91,7 @@ def run() -> dict:
         "is_synthetic": True,
         "data_source": "two authored filing extracts (src/demo.py)",
         "package": {"name": "spanlineage", "version": L.__version__,
-                    "exports": len(L.__all__), "published": False},
+                    "exports": len(L.__all__), "published": True},
         "metrics": rows,
         "graph": g.stats(),
         "explanation": explain(margin, sources),
@@ -180,7 +180,7 @@ def run_real() -> dict:
                        "each carrying the accession number of the filing it was "
                        "reported in; see data/MANIFEST.json for hashes",
         "package": {"name": "spanlineage", "version": L.__version__,
-                    "exports": len(L.__all__), "published": False},
+                    "exports": len(L.__all__), "published": True},
         "duplicate_policy":
             "the same figure is reported many times -- in the original 10-K, "
             "again as a comparative the next year, again in each quarter's "
